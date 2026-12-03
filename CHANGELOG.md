@@ -1,5 +1,11 @@
 # @collana-solutions/eslint-config
 
+## 3.2.0
+
+### Minor Changes
+
+- [#27](https://github.com/collana-solutions/eslint-config/pull/27) [`3388869`](https://github.com/collana-solutions/eslint-config/commit/33888694a9a1ff6bc4879cad282883e9603585ea) Thanks [@neotob](https://github.com/neotob)! - `typescriptStrict` option for `getConfig`, which uses the `strict` and `strictTypeChecked` configs of typescript-eslint instead of `recommended` and `recommendedTypeChecked`.
+
 ## 3.1.2
 
 ### Patch Changes
