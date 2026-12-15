@@ -36,6 +36,12 @@ updates:
       # https://github.com/typescript-eslint/typescript-eslint/issues/10940
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
+      # The next majors of these two have a peer dependency on ESLint 10, and this package
+      # supports ESLint 9.
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint-plugin-cypress"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-ecosystem:
         patterns:

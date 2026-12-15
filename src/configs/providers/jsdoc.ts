@@ -1,8 +1,8 @@
-import { configs } from "eslint-plugin-jsdoc";
+import index from "eslint-plugin-jsdoc";
 import { InfiniteDepthConfigWithExtends } from "typescript-eslint";
 
 const jsdocRules = [
-  configs["flat/recommended"],
+  index.configs["flat/recommended"],
   {
     name: "@collana-solutions/jsdoc",
     rules: {
