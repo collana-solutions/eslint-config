@@ -11,11 +11,19 @@ const reactRulesRecommended: InfiniteDepthConfigWithExtends = [
   eslintReact.configs["recommended-typescript"],
 ];
 
-// The JSX runtime needs no config of its own anymore: @eslint-react has no rule that
-// requires `React` to be in scope for JSX.
+// The JSX runtime needs no rules of its own anymore: @eslint-react has no rule that
+// requires `React` to be in scope for JSX. JSX parsing is still enabled here, as the
+// removed `jsx-runtime` config did, so `reactJsxRuntime` also works on its own.
 const reactRulesJsx: InfiniteDepthConfigWithExtends = [
   {
     name: "@collana-solutions/react/jsx",
+    languageOptions: {
+      parserOptions: {
+        ecmaFeatures: {
+          jsx: true,
+        },
+      },
+    },
     plugins: eslintReact.configs["recommended-typescript"].plugins,
     rules: {
       "@eslint-react/jsx-no-useless-fragment": [
