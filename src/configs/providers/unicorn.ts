@@ -22,6 +22,10 @@ const rules: ConfigWithExtends[] = [
       // (and that `jsdocRequireJsdoc` enforces): it removes the leading `*` of every
       // line in a documentation comment.
       "unicorn/no-asterisk-prefix-in-documentation-comments": "off",
+
+      // Reports every `.then()` without options, including Cypress chains
+      // (`cy.get().then()`) that are not promises and `.then()` inside an `await`.
+      "unicorn/prefer-await": "off",
       "unicorn/no-useless-undefined": [
         "error",
         { checkArrowFunctionBody: false },
