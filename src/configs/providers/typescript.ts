@@ -8,7 +8,7 @@ export const findTsConfigRootDir = () => {
     const findTsConfigRootDirInternal = (
       directory: string,
       filename: string,
-    ) => {
+    ): string | null => {
       let fileStats: fs.Stats | undefined;
       try {
         fileStats = fs.statSync(path.join(directory, filename));
@@ -21,13 +21,11 @@ export const findTsConfigRootDir = () => {
         return directory;
       }
 
-      // Don't continue when already at the fs root
-      if (directory === path.resolve("/")) {
-        return null;
-      }
-
-      // Recursively check the parent directory
-      return findTsConfigRootDirInternal(path.dirname(directory), filename);
+      // Don't continue when already at the fs root, otherwise recursively check the
+      // parent directory
+      return directory === path.resolve("/")
+        ? null
+        : findTsConfigRootDirInternal(path.dirname(directory), filename);
     };
 
     return findTsConfigRootDirInternal(process.cwd(), "tsconfig.json");
@@ -38,17 +36,17 @@ export const findTsConfigRootDir = () => {
 
 /**
  * Builds the TypeScript config.
- * @param strict Use the `strict` / `strictTypeChecked` presets of typescript-eslint instead of
+ * @param isStrict Use the `strict` / `strictTypeChecked` presets of typescript-eslint instead of
  * `recommended` / `recommendedTypeChecked`. Both strict presets are supersets of their recommended
  * counterparts. Type information is always available, so only the type-checked variant is offered.
  * @returns The TypeScript config.
  */
 const getTypescriptRules = (
-  strict: boolean,
+  isStrict: boolean,
 ): InfiniteDepthConfigWithExtends => [
   configs.eslintRecommended,
-  strict ? configs.strict : configs.recommended,
-  (strict ? configs.strictTypeChecked : configs.recommendedTypeChecked).map(
+  isStrict ? configs.strict : configs.recommended,
+  (isStrict ? configs.strictTypeChecked : configs.recommendedTypeChecked).map(
     (rule) => ({
       ...rule,
       files: ["**/*.ts", "**/*.tsx", "**/*.mts"], // We use TS config only for TS files
