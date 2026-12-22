@@ -8,7 +8,7 @@ const rules: ConfigWithExtends[] = [
   {
     name: "@collana-solutions/unicorn",
     rules: {
-      "unicorn/prevent-abbreviations": "off",
+      "unicorn/name-replacements": "off",
       "unicorn/filename-case": "off",
       "unicorn/no-await-expression-member": "off",
       "unicorn/prefer-node-protocol": "off",
@@ -17,6 +17,15 @@ const rules: ConfigWithExtends[] = [
       "unicorn/prefer-query-selector": "off",
       "unicorn/switch-case-braces": "off",
       "unicorn/no-null": "off",
+
+      // Conflicts with the JSDoc comment style that eslint-plugin-jsdoc expects
+      // (and that `jsdocRequireJsdoc` enforces): it removes the leading `*` of every
+      // line in a documentation comment.
+      "unicorn/no-asterisk-prefix-in-documentation-comments": "off",
+
+      // Reports every `.then()` without options, including Cypress chains
+      // (`cy.get().then()`) that are not promises and `.then()` inside an `await`.
+      "unicorn/prefer-await": "off",
       "unicorn/no-useless-undefined": [
         "error",
         { checkArrowFunctionBody: false },
@@ -27,14 +36,22 @@ const rules: ConfigWithExtends[] = [
     name: "@collana-solutions/unicorn/pages",
     files: ["**/pages/**/*.page.tsx"],
     rules: {
-      "unicorn/filename-case": ["error", { case: "kebabCase" }],
+      "unicorn/filename-case": [
+        "error",
+        // since unicorn v78 directory names are checked too, only the file name is meant here
+        { case: "kebabCase", checkDirectories: false },
+      ],
     },
   },
   {
     name: "@collana-solutions/unicorn/components",
     files: ["**/components/**/*.tsx"],
     rules: {
-      "unicorn/filename-case": ["error", { case: "pascalCase" }],
+      "unicorn/filename-case": [
+        "error",
+        // since unicorn v78 directory names are checked too, only the file name is meant here
+        { case: "pascalCase", checkDirectories: false },
+      ],
     },
   },
   {
