@@ -1,5 +1,39 @@
 # @collana-solutions/eslint-config
 
+## 4.0.0
+
+### Major Changes
+
+- [#25](https://github.com/collana-solutions/eslint-config/pull/25) [`d6aaa97`](https://github.com/collana-solutions/eslint-config/commit/d6aaa974c615329651a8882d023b64e8be40769b) Thanks [@neotob](https://github.com/neotob)! - ESLint 10 only.
+
+  - Support for ESLint v9 is removed. The config requires `eslint@^10.4.0` (required by `eslint-plugin-unicorn` and `eslint-plugin-cypress`) and node `^22.22.2 || >=24.15.0` (required by `eslint-plugin-jsdoc`).
+  - `eslint-plugin-react` is replaced with `@eslint-react/eslint-plugin` (`recommended-typescript` config), because `eslint-plugin-react` is no longer maintained and does not support ESLint v10. Rule ids change from `react/*` to `@eslint-react/*`, so `eslint-disable` comments and overrides for `react/*` rules have to be updated. `react/function-component-definition` and `react/jsx-filename-extension` have no equivalent and are gone. The `react.version` setting is removed, `@eslint-react` detects the installed React version.
+  - `@eslint-react` rules that duplicate an enabled `eslint-plugin-react-hooks` rule (e.g. `@eslint-react/rules-of-hooks`) are disabled when `reactHooks` is enabled.
+  - `eslint-plugin-unicorn` is updated from v65 to v80. Its recommended config enables many new rules, `unicorn/prevent-abbreviations` was renamed to `unicorn/name-replacements`. `unicorn/no-asterisk-prefix-in-documentation-comments` is disabled because it conflicts with the JSDoc comment style. `unicorn/prefer-await` is disabled because it also reports Cypress chains (`cy.get().then()`), which are not promises. `unicorn/filename-case` checks directory names since v78, the `components` (PascalCase) and `pages` (kebab-case) overrides only check file names as before.
+  - `eslint-plugin-jsdoc` (v65), `eslint-plugin-cypress` (v7), `@next/eslint-plugin-next` (v16), `@eslint/js` (v10), `globals` (v17) and all other packages are updated.
+  - The `@eslint/compat` dependency and the explicit `no-unassigned-vars`, `no-useless-assignment` and `preserve-caught-error` rules are removed, the rules are part of the `@eslint/js` v10 recommended config.
+
+- [#26](https://github.com/collana-solutions/eslint-config/pull/26) [`6b12633`](https://github.com/collana-solutions/eslint-config/commit/6b126333d06c768b55aa616a381f679d1f446908) Thanks [@neotrow](https://github.com/neotrow)! - Two rules that can fail the lint of an existing project:
+
+  - `@typescript-eslint/no-deprecated` as an error for TypeScript files, in every config that includes the TypeScript rules. Calls to deprecated APIs, for example TanStack Query's `fetchQuery` or Zod 4's `z.string().email()`, now fail the lint.
+  - `promise/prefer-await-to-then` from `eslint-plugin-promise` as an error in the nextjs, react-library, typescript and javascript configs, behind the new `promise` option of `getConfig`. The cypress config leaves it out, because Cypress chains use `.then()` that are not promises.
+
+  To upgrade first and fix the reports later, switch either rule off in your own config:
+
+  ```js
+  import collanaEslintConfig from "@collana-solutions/eslint-config";
+
+  export default [
+    ...collanaEslintConfig.configs.flat.nextjs,
+    {
+      rules: {
+        "@typescript-eslint/no-deprecated": "off",
+        "promise/prefer-await-to-then": "off",
+      },
+    },
+  ];
+  ```
+
 ## 3.2.0
 
 ### Minor Changes
